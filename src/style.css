@@ -1,4 +1,4 @@
-/* Global styles, colors and spacing */
+/* Global styles, colors and spacing used throughout the application */
 
 :root {
   /* Main application colors */
@@ -10,7 +10,7 @@
   --color-tab-bar: #1F0444;
   --color-border: #2B1A60;
 
-  /* Spacing */
+  /* Spacing used throughout the application */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
@@ -41,6 +41,8 @@
 
   /* Main application layout */
   --app-max-width: 600px;
+  --tab-bar-height: 72px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
 
   /* Duration of button and card transitions */
   --transition-duration: 150ms;
@@ -90,8 +92,31 @@ textarea {
   margin: 0 auto;
 }
 
+/* Main layout containing the current screen and navigation */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Prevents screen content from being covered by the tab bar */
+.with-navigation {
+  padding-bottom: calc(
+    var(--tab-bar-height) + var(--safe-area-bottom)
+  );
+}
+
 /* Base layout used by application screens */
 .screen {
+  flex: 1;
   width: 100%;
   padding: var(--spacing-lg);
 }
@@ -112,6 +137,11 @@ textarea {
   font-weight: var(--font-weight-heavy);
   line-height: 1.2;
   margin-bottom: var(--spacing-lg);
+}
+
+.centered-title {
+  text-align: center;
+  margin-top: 26px;
 }
 
 .section-title {
@@ -219,15 +249,121 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* HOME SCREEN */
+/* Bottom navigation */
+
+/* Keeps the navigation at the bottom of the screen */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 100;
+
+  display: flex;
+  align-items: stretch;
+
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: calc(
+    var(--tab-bar-height) + var(--safe-area-bottom)
+  );
+
+  padding-bottom: var(--safe-area-bottom);
+
+  background-color: var(--color-tab-bar);
+  border-top: 1px solid var(--color-border);
+
+  transform: translateX(-50%);
+}
+
+/* Individual navigation item */
+.tab-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+
+  min-width: 0;
+  padding: var(--spacing-sm);
+
+  color: var(--color-secondary-text);
+  text-decoration: none;
+
+  transition:
+    color var(--transition-duration),
+    opacity var(--transition-duration);
+}
+
+/* Highlights the currently active screen */
+.tab-item.active {
+  color: var(--color-primary);
+}
+
+.tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.tab-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tab-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.tab-item:active {
+  opacity: 0.7;
+}
+
+.tab-item:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Header used on additional application screens */
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.back-button svg {
+  width: 28px;
+  height: 28px;
+}
+
+.header-title {
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Home screen */
 
 /* Centers the home screen content vertically */
 .home-screen {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100dvh;
 }
 
 /* Displays the application logo and name */
@@ -267,10 +403,112 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
+/* Explore screen */
+
+.search-input {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Message displayed when there are no movies to show */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+.empty-state-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  color: var(--color-secondary-text);
+}
+
+.empty-state-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Profile screen */
+
+.profile-screen .screen-title {
+  margin-bottom: 50px;
+}
+
+.profile-username {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+/* Profile card containing the avatar and saved movie counter */
+.profile-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+  color: var(--color-secondary-text);
+  overflow: hidden;
+}
+
+.profile-avatar svg {
+  width: 44px;
+  height: 44px;
+}
+
+.saved-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.saved-number {
+  color: var(--color-primary);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-heavy);
+}
+
+.watchlist-title {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+}
+
 /* Adds hover feedback on devices that support it */
 @media (hover: hover) {
   .button:hover:not(:disabled) {
     opacity: 0.9;
+  }
+
+  .tab-item:hover {
+    color: var(--color-primary);
+  }
+
+  .back-button:hover {
+    opacity: 0.8;
   }
 }
 
@@ -287,6 +525,15 @@ textarea:focus-visible {
   .home-logo {
     width: 100px;
     height: 100px;
+  }
+
+  .profile-info {
+    padding: var(--spacing-md);
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
   }
 }
 
@@ -308,7 +555,8 @@ textarea:focus-visible {
 
 /* Reduces animations when requested in device settings */
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .button,
+  .tab-item {
     transition: none;
   }
 

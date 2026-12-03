@@ -31,14 +31,14 @@ export function renderHome() {
         </p>
       </div>
 
-      <!-- Button used to start the movie quiz -->
-      <button
+      <!-- Opens the first step of the recommendation quiz -->
+      <a
+        href="#/quiz/mood"
         id="start-quiz"
         class="button button-primary"
-        type="button"
       >
         Play Quiz
-      </button>
+      </a>
 
     </main>
   `;
