@@ -1,0 +1,137 @@
+/* Styles used by the reusable movie preview card */
+
+/* Layout containing the movie information and action button */
+.movie-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Clickable area used to open movie details */
+.movie-card-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+
+  transition: opacity var(--transition-duration);
+}
+
+/* Visual feedback when the movie card is pressed */
+a.movie-card-link:active {
+  opacity: 0.7;
+}
+
+/* Movie poster displayed inside the card */
+.movie-card-image {
+  flex-shrink: 0;
+  width: 64px;
+  height: 90px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+  object-fit: cover;
+}
+
+/* Container displaying the movie title and genres */
+.movie-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Movie title */
+.movie-card-title {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  margin-bottom: var(--spacing-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Genres displayed below the movie title */
+.movie-card-genres {
+  color: var(--color-secondary-text);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Action button used to save or remove a movie */
+.movie-card-action {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: var(--spacing-sm) 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+
+  transition:
+    opacity var(--transition-duration),
+    transform var(--transition-duration);
+}
+
+/* Visual feedback when the action button is pressed */
+.movie-card-action:active:not(:disabled) {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* Indicates that the movie is already saved */
+.movie-card-action.is-saved {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  cursor: default;
+}
+
+/* Keeps the movie card readable on smaller devices */
+@media (max-width: 360px) {
+  .movie-card {
+    padding: var(--spacing-sm);
+  }
+
+  .movie-card-link {
+    gap: var(--spacing-sm);
+  }
+
+  .movie-card-image {
+    width: 56px;
+    height: 80px;
+  }
+
+  .movie-card-action {
+    padding-inline: var(--spacing-sm);
+  }
+}
+
+/* Adds hover feedback on devices that support it */
+@media (hover: hover) {
+  a.movie-card-link:hover {
+    opacity: 0.85;
+  }
+
+  .movie-card-action:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+/* Reduces animations when requested in device settings */
+@media (prefers-reduced-motion: reduce) {
+  .movie-card-link,
+  .movie-card-action {
+    transition: none;
+  }
+
+  .movie-card-action:active:not(:disabled) {
+    transform: none;
+  }
+}

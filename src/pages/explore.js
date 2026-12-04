@@ -1,7 +1,8 @@
 
 // Explore screen where users will browse and search movies
 
-import { ICONS } from '../components/icons.js';
+import { MOVIES } from '../data/movies.js';
+import { renderMovieCard } from '../components/movieCard.js';
 
 export function renderExplore() {
   return /*html*/`
@@ -19,18 +20,18 @@ export function renderExplore() {
         aria-label="Search movies"
       />
 
-      <!-- Temporary content until the movie catalogue is added -->
-      <div class="empty-state">
 
-        <span class="empty-state-icon">
-          ${ICONS.film}
-        </span>
-
-        <p class="secondary-text">
-          Movie catalogue will be available soon.
-        </p>
-
-      </div>
+        <!-- Displays movies from the static movie catalog -->
+      <section
+        class="movie-list"
+        aria-label="Movie catalogue"
+      >
+        ${MOVIES.map(movie =>
+          renderMovieCard(movie, {
+            showDetails: false,
+          })
+        ).join('')}
+      </section>
 
     </main>
   `;
