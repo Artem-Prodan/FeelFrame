@@ -31,11 +31,12 @@ export function renderHome() {
         </p>
       </div>
 
-      <!-- Opens the first step of the recommendation quiz -->
+      <!-- Opens the first step of the recommendation quiz (each time starts new quiz) -->
       <a
         href="#/quiz/mood"
         id="start-quiz"
         class="button button-primary"
+        data-action="start-quiz"
       >
         Play Quiz
       </a>

@@ -1,37 +1,19 @@
-// First quiz screen where users will choose their current mood
+// First quiz step where users choose their current mood
 
-import { ICONS } from '../components/icons.js';
+import { MOODS } from '../data/movies.js';
+import { getQuizState } from '../state.js';
+import { renderQuizStep } from '../components/quizStep.js';
 
 export function renderMood() {
-  return /*html*/`
-    <main class="screen quiz-screen">
+  const quiz = getQuizState();
 
-      <!-- Returns the user to the home screen -->
-      <header class="screen-header">
-
-        <a
-          href="#/"
-          class="back-button"
-          aria-label="Back to home"
-        >
-          ${ICONS.back}
-        </a>
-
-        <span class="header-title">
-          Mood
-        </span>
-
-      </header>
-
-      <h1 class="section-title">
-        How are you feeling?
-      </h1>
-
-      <!-- Temporary content until the quiz options are implemented -->
-      <p class="secondary-text">
-        Mood selection will be available soon.
-      </p>
-
-    </main>
-  `;
+  return renderQuizStep({
+    title: 'Mood',
+    question: 'How are you feeling?',
+    step: 'mood',
+    stepNumber: 1,
+    options: MOODS,
+    selectedValue: quiz.mood,
+    backPath: '/',
+  });
 }
