@@ -1,10 +1,22 @@
-// Results screen displaying the user's quiz selections
+// Results screen displaying movie recommendations based on the user's quiz answers
+
+import './results.css';
 
 import { getQuizState } from '../state.js';
 import { renderHeader } from '../components/header.js';
+import { renderMovieCard } from '../components/movieCard.js';
+import { getRecommendedMovies } from '../utils/movieUtils.js';
 
 export function renderResults() {
+  // Retrieves the answers selected during the quiz
   const { mood, genre, context } = getQuizState();
+
+  // Calculates the three best movie recommendations
+  const recommendedMovies = getRecommendedMovies(
+    mood,
+    genre,
+    context
+  );
 
   return /*html*/ `
     <main class="screen results-screen">
@@ -26,18 +38,43 @@ export function renderResults() {
         <li>${context}</li>
       </ul>
 
-      <!-- Temporary content until recommendations are implemented -->
-      <div class="card quiz-results-placeholder">
+      <!-- Displays the three highest-ranked movie recommendations -->
+      <section
+        class="movie-list"
+        aria-label="Recommended movies"
+      >
+        ${recommendedMovies.map(movie =>
+          renderMovieCard(movie, {
+            showDetails: false,
+          })
+        ).join('')}
+      </section>
+
+      <!-- Introduction to the final movie selection -->
+      <div class="eliminate-container">
+
+        <h2 class="eliminate-title">
+          Can’t choose one?
+        </h2>
 
         <p class="secondary-text">
-          Movie recommendations will be available soon.
+          Let Feel Frame decide for you.
         </p>
 
       </div>
 
+      <!-- Final movie selection will be implemented in the next step -->
+      <button
+        type="button"
+        class="button button-primary"
+        disabled
+      >
+        Eliminate
+      </button>
+
       <a
         href="#/"
-        class="button button-secondary"
+        class="button button-secondary results-home-button"
       >
         Back Home
       </a>

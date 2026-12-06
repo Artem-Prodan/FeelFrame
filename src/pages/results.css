@@ -1,0 +1,22 @@
+/* Styles used by the movie recommendation results screen */
+
+/* Introduction displayed above the eliminate button */
+.eliminate-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  text-align: center;
+}
+
+/* Heading displayed above the eliminate button */
+.eliminate-title {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Adds spacing between the result screen action buttons */
+.results-home-button {
+  margin-top: var(--spacing-sm);
+}
