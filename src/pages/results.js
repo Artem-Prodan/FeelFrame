@@ -9,13 +9,23 @@ import { getRecommendedMovies } from '../utils/movieUtils.js';
 
 export function renderResults() {
   // Retrieves the answers selected during the quiz
-  const { mood, genre, context } = getQuizState();
+  const {
+    mood,
+    genre,
+    context,
+    finalMovieId,
+   } = getQuizState();
 
   // Calculates the three best movie recommendations
   const recommendedMovies = getRecommendedMovies(
     mood,
     genre,
     context
+  );
+
+   // Finds the final movie within the current recommendations
+  const finalMovie = recommendedMovies.find(movie =>
+    movie.id === finalMovieId
   );
 
   return /*html*/ `
@@ -38,47 +48,87 @@ export function renderResults() {
         <li>${context}</li>
       </ul>
 
-      <!-- Displays the three highest-ranked movie recommendations -->
-      <section
-        class="movie-list"
-        aria-label="Recommended movies"
-      >
-        ${recommendedMovies.map(movie =>
-          renderMovieCard(movie, {
-            showDetails: false,
-          })
-        ).join('')}
-      </section>
-
-      <!-- Introduction to the final movie selection -->
-      <div class="eliminate-container">
-
-        <h2 class="eliminate-title">
-          Can’t choose one?
-        </h2>
-
-        <p class="secondary-text">
-          Let Feel Frame decide for you.
-        </p>
-
-      </div>
-
-      <!-- Final movie selection will be implemented in the next step -->
-      <button
-        type="button"
-        class="button button-primary"
-        disabled
-      >
-        Eliminate
-      </button>
-
-      <a
-        href="#/"
-        class="button button-secondary results-home-button"
-      >
-        Back Home
-      </a>
+      ${finalMovie
+        ? renderFinalPick(finalMovie)
+        : renderRecommendations(recommendedMovies)
+      }
 
     </main>
+  `;
+}
+
+// Displays the three highest-ranked movie recommendations
+function renderRecommendations(movies) {
+  return /*html*/ `
+    <section
+      class="movie-list"
+      aria-label="Recommended movies"
+    >
+      ${movies.map(movie =>
+        renderMovieCard(movie, {
+          showDetails: false,
+        })
+      ).join('')}
+    </section>
+
+    <!-- Introduction to the final movie selection -->
+    <div class="eliminate-container">
+
+      <h2 class="eliminate-title">
+        Can’t choose one?
+      </h2>
+
+      <p class="secondary-text">
+        Let Feel Frame decide for you.
+      </p>
+
+    </div>
+
+    <!-- Randomly selects one of the recommended movies -->
+    <button
+      type="button"
+      class="button button-primary"
+      data-action="eliminate-movies"
+    >
+      Eliminate
+    </button>
+
+    <a
+      href="#/"
+      class="button button-secondary results-home-button"
+    >
+      Back Home
+    </a>
+  `;
+}
+
+// Displays only the movie selected by the eliminate function
+function renderFinalPick(movie) {
+  return /*html*/ `
+    <section
+      class="final-pick"
+      aria-label="Final movie recommendation"
+    >
+
+      <h2
+        class="final-pick-title"
+        tabindex="-1"
+      >
+        Final pick:
+      </h2>
+
+      ${renderMovieCard(movie, {
+        showDetails: false,
+      })}
+
+    </section>
+
+    <!-- Returns the user to the home screen -->
+    <a
+      href="#/"
+      class="button button-secondary"
+    >
+      Back Home
+    </a>
   `;
 }

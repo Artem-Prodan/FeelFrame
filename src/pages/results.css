@@ -1,6 +1,6 @@
 /* Styles used by the movie recommendation results screen */
 
-/* Introduction displayed above the eliminate button */
+/* Introduction displayed above the final movie selection button */
 .eliminate-container {
   display: flex;
   flex-direction: column;
@@ -19,4 +19,22 @@
 /* Adds spacing between the result screen action buttons */
 .results-home-button {
   margin-top: var(--spacing-sm);
+}
+
+/* Container displaying the final movie recommendation */
+.final-pick {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Heading displayed above the final movie */
+.final-pick-title {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Removes the extra spacing below the final movie card */
+.final-pick .movie-card {
+  margin-bottom: 0;
 }

@@ -59,3 +59,17 @@ export function getRecommendedMovies(
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
 }
+
+// Randomly selects one movie from the provided recommendations
+export function getRandomMovie(movies) {
+  // Prevents selection from an empty movie list
+  if (movies.length === 0) {
+    return null;
+  }
+
+  const randomIndex = Math.floor(
+    Math.random() * movies.length
+  );
+
+  return movies[randomIndex];
+}

@@ -13,8 +13,14 @@ import { renderNavigation } from './components/navigation.js';
 import {
   getQuizState,
   updateQuizSelection,
+  setFinalMovie,
   resetQuiz,
 } from './state.js';
+
+import {
+  getRecommendedMovies,
+  getRandomMovie,
+} from './utils/movieUtils.js';
 
 // Main application routes and their corresponding screens
 const ROUTES = {
@@ -150,6 +156,43 @@ function renderRoute(app) {
   window.scrollTo(0, 0);
 }
 
+// Randomly selects one movie from the current recommendations
+function handleEliminate(app) {
+  const {
+    mood,
+    genre,
+    context,
+    finalMovieId,
+  } = getQuizState();
+
+  // Prevents elimination before completing the quiz or after a final pick
+  if (!mood || !genre || !context || finalMovieId !== null) {
+    return;
+  }
+
+  const recommendedMovies = getRecommendedMovies(
+    mood,
+    genre,
+    context
+  );
+
+  const finalMovie = getRandomMovie(recommendedMovies);
+
+  if (!finalMovie) {
+    return;
+  }
+
+  // Saves the final movie and updates the results screen
+  if (setFinalMovie(finalMovie.id)) {
+    renderRoute(app);
+
+    // Moves keyboard focus to the final movie section
+    app.querySelector('.final-pick-title')?.focus({
+      preventScroll: true,
+    });
+  }
+}
+
 // Handles quiz actions using a single event listener
 function handleAppClick(event) {
   const actionElement = event.target.closest('[data-action]');
@@ -180,6 +223,15 @@ function handleAppClick(event) {
     if (isUpdated) {
       window.location.hash = QUIZ_NEXT_ROUTES[step];
     }
+    return;
+  }
+
+  // Handles the final movie selection on the results screen
+  if (
+    action === 'eliminate-movies' &&
+    getCurrentPath() === '/quiz/results'
+  ) {
+    handleEliminate(event.currentTarget);
   }
 }
 

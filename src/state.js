@@ -1,6 +1,7 @@
 // Application state used to store the current quiz selections
 
 import { MOODS, GENRES, CONTEXTS } from './data/movies.js';
+import { getRecommendedMovies } from './utils/movieUtils.js';
 
 const QUIZ_STORAGE_KEY = 'feelframe_quiz';
 
@@ -17,11 +18,32 @@ function createInitialQuizState() {
     mood: null,
     genre: null,
     context: null,
+    finalMovieId: null,
   };
 }
 
 // Stores the current quiz selections
 let quizState = createInitialQuizState();
+
+// Checks if the selected movie belongs to the current recommendations
+function isRecommendedMovie(movieId) {
+  const { mood, genre, context } = quizState;
+
+  // Requires all quiz steps to be completed
+  if (!mood || !genre || !context) {
+    return false;
+  }
+
+  const recommendedMovies = getRecommendedMovies(
+    mood,
+    genre,
+    context
+  );
+
+  return recommendedMovies.some(movie =>
+    movie.id === movieId
+  );
+}
 
 // Restores quiz selections after a page reload
 function loadQuizState() {
@@ -42,12 +64,18 @@ function loadQuizState() {
         break;
       }
     }
+
+    // Restores the final movie if it still matches the recommendations
+    if (isRecommendedMovie(parsedQuiz.finalMovieId)) {
+      quizState.finalMovieId = parsedQuiz.finalMovieId;
+    }
+
   } catch (error) {
     console.warn('Failed to load quiz selections:', error);
   }
 }
 
-// Saves the current quiz selections
+// Saves the current quiz selections and final movie
 function saveQuizState() {
   try {
     sessionStorage.setItem(
@@ -82,9 +110,26 @@ export function updateQuizSelection(step, value) {
     steps.slice(currentStepIndex + 1).forEach(nextStep => {
       quizState[nextStep] = null;
     });
+
+    // Clears the final movie when quiz selections change
+    quizState.finalMovieId = null;
   }
 
   quizState[step] = value;
+
+  saveQuizState();
+
+  return true;
+}
+
+// Stores the movie selected by the eliminate function
+export function setFinalMovie(movieId) {
+  // Prevents selecting a movie outside the current recommendations
+  if (!isRecommendedMovie(movieId)) {
+    return false;
+  }
+
+  quizState.finalMovieId = movieId;
 
   saveQuizState();
 
