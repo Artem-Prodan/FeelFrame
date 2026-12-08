@@ -8,6 +8,7 @@ export function renderMovieCard(movie, options = {}) {
     action = null,
     isSaved = false,
     showDetails = true,
+    backPath = '/explore',
   } = options;
 
   // Defines the content displayed inside the movie card
@@ -23,6 +24,7 @@ export function renderMovieCard(movie, options = {}) {
     />
 
     <div class="movie-card-info">
+
       <h2 class="movie-card-title">
         ${movie.title}
       </h2>
@@ -30,15 +32,16 @@ export function renderMovieCard(movie, options = {}) {
       <p class="movie-card-genres">
         ${movie.genres.join(', ')}
       </p>
+
     </div>
   `;
 
-  // Opens the movie details screen when the movie is selected
+  // Opens the movie details screen and preserves the source route
   const movieLink = showDetails
     ? /*html*/ `
         <a
           class="movie-card-link"
-          href="#/movie/${movie.id}"
+          href="#/movie/${movie.id}?from=${encodeURIComponent(backPath)}"
         >
           ${movieContent}
         </a>
@@ -63,7 +66,6 @@ export function renderMovieCard(movie, options = {}) {
 
 // Displays different action buttons depending on the screen context
 function renderMovieAction(movieId, action, isSaved) {
-  // Save button used in explore and quiz results
   if (action === 'save') {
     return /*html*/ `
       <button
@@ -78,7 +80,6 @@ function renderMovieAction(movieId, action, isSaved) {
     `;
   }
 
-  // Remove button used in the user's watchlist
   if (action === 'remove') {
     return /*html*/ `
       <button
@@ -92,6 +93,5 @@ function renderMovieAction(movieId, action, isSaved) {
     `;
   }
 
-  // No action button is displayed when no action is provided
   return '';
 }

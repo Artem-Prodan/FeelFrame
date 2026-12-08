@@ -1,15 +1,19 @@
 // Handles navigation between application screens using URL hashes
 
 import { renderHome } from './pages/home.js';
+
 import {
   renderExplore,
   updateExploreResults,
+  restoreExploreSearch,
 } from './pages/explore.js';
+
 import { renderProfile } from './pages/profile.js';
 import { renderMood } from './pages/mood.js';
 import { renderGenre } from './pages/genre.js';
 import { renderContext } from './pages/context.js';
 import { renderResults } from './pages/results.js';
+import { renderMovieDetails } from './pages/movieDetails.js';
 
 import { renderNavigation } from './components/navigation.js';
 
@@ -70,6 +74,13 @@ const ROUTES = {
   },
 };
 
+// Valid source routes for the movie details screen
+const MOVIE_BACK_ROUTES = [
+  '/explore',
+  '/quiz/results',
+  '/profile',
+];
+
 // Defines the next route for each quiz step
 const QUIZ_NEXT_ROUTES = {
   mood: '/quiz/genre',
@@ -84,9 +95,53 @@ const QUIZ_STEP_ROUTES = {
   context: '/quiz/context',
 };
 
-// Returns the current route from the URL hash
+// Returns the current route without query parameters
 export function getCurrentPath() {
-  return window.location.hash.slice(1) || '/';
+  const hash = window.location.hash.slice(1);
+
+  return hash.split('?')[0] || '/';
+}
+
+// Returns query parameters from the current URL hash
+function getRouteParams() {
+  const hash = window.location.hash.slice(1);
+  const queryIndex = hash.indexOf('?');
+
+  const query = queryIndex === -1
+    ? ''
+    : hash.slice(queryIndex + 1);
+
+  return new URLSearchParams(query);
+}
+
+// Resolves static and dynamic application routes
+function resolveRoute(currentPath) {
+  // Returns an existing static route
+  if (Object.hasOwn(ROUTES, currentPath)) {
+    return ROUTES[currentPath];
+  }
+
+  // Matches dynamic movie details routes
+  const movieMatch = currentPath.match(/^\/movie\/([^/]+)$/);
+
+  if (movieMatch) {
+    const movieId = movieMatch[1];
+    const params = getRouteParams();
+    const sourcePath = params.get('from');
+
+    // Uses only valid application routes as back destinations
+    const backPath = MOVIE_BACK_ROUTES.includes(sourcePath)
+      ? sourcePath
+      : '/explore';
+
+    return {
+      render: () => renderMovieDetails(movieId, backPath),
+      showNavigation: false,
+      title: 'Movie Details',
+    };
+  }
+
+  return null;
 }
 
 // Prevents users from skipping required quiz steps
@@ -122,9 +177,10 @@ function getQuizRedirect(currentPath) {
 // Displays the screen associated with the current route
 function renderRoute(app) {
   const currentPath = getCurrentPath();
+  const route = resolveRoute(currentPath);
 
   // Returns to the home screen if the requested route does not exist
-  if (!Object.hasOwn(ROUTES, currentPath)) {
+  if (!route) {
     window.location.replace('#/');
     return;
   }
@@ -136,8 +192,6 @@ function renderRoute(app) {
     window.location.replace(`#${redirectPath}`);
     return;
   }
-
-  const route = ROUTES[currentPath];
 
   // Displays navigation only on the main application screens
   app.innerHTML = /*html*/ `
@@ -151,6 +205,11 @@ function renderRoute(app) {
 
     </div>
   `;
+
+  // Restores the search field after returning to explore
+  if (currentPath === '/explore') {
+    restoreExploreSearch(app);
+  }
 
   // Updates the browser tab title
   document.title = `Feel Frame — ${route.title}`;
@@ -168,7 +227,6 @@ function handleEliminate(app) {
     finalMovieId,
   } = getQuizState();
 
-  // Prevents elimination before completing the quiz or after a final pick
   if (!mood || !genre || !context || finalMovieId !== null) {
     return;
   }
@@ -189,7 +247,6 @@ function handleEliminate(app) {
   if (setFinalMovie(finalMovie.id)) {
     renderRoute(app);
 
-    // Moves keyboard focus to the final movie section
     app.querySelector('.final-pick-title')?.focus({
       preventScroll: true,
     });
@@ -241,7 +298,6 @@ function handleAppClick(event) {
 
 // Handles input changes on dynamically rendered screens
 function handleAppInput(event) {
-  // Updates the movie list when the search query changes
   if (
     getCurrentPath() === '/explore' &&
     event.target.id === 'movie-search'

@@ -1,0 +1,80 @@
+/* Styles used by the movie details screen */
+
+/* Main movie information and poster */
+.movie-details-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.movie-details-poster {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 22 / 31;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  margin-bottom: var(--spacing-sm);
+}
+
+.movie-details-title {
+  color: var(--color-text);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.movie-details-year {
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Sections containing additional movie information */
+.movie-details-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.movie-details-section-title {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+}
+
+.movie-details-description {
+  color: var(--color-secondary-text);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+/* Movie genre, mood and context tags */
+.movie-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.movie-tag {
+  padding: var(--spacing-sm) 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+/* Adjusts the poster size on smaller devices */
+@media (max-width: 360px) {
+  .movie-details-poster {
+    width: 180px;
+  }
+
+  .movie-details-title {
+    font-size: 24px;
+  }
+}

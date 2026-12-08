@@ -2,13 +2,17 @@
 
 import './explore.css';
 
-import { MOVIES } from '../data/movies.js';
 import { ICONS } from '../components/icons.js';
 import { renderMovieCard } from '../components/movieCard.js';
 import { renderEmptyState } from '../components/emptyState.js';
 import { searchMoviesByTitle } from '../utils/movieUtils.js';
 
+// Stores the current search query during the application session
+let searchQuery = '';
+
 export function renderExplore() {
+  const movies = searchMoviesByTitle(searchQuery);
+
   return /*html*/ `
     <main class="screen explore-screen">
 
@@ -42,16 +46,16 @@ export function renderExplore() {
         role="status"
         aria-live="polite"
       >
-        ${formatMovieCount(MOVIES.length)}
+        ${formatMovieCount(movies.length)}
       </p>
 
-      <!-- Displays movies from the static movie catalog -->
+      <!-- Displays the filtered movie catalogue -->
       <section
         id="movie-list"
         class="movie-list"
         aria-label="Movie catalogue"
       >
-        ${renderMovieList(MOVIES)}
+        ${renderMovieList(movies)}
       </section>
 
     </main>
@@ -74,9 +78,18 @@ function renderMovieList(movies) {
 
   return movies.map(movie =>
     renderMovieCard(movie, {
-      showDetails: false,
+      backPath: '/explore',
     })
   ).join('');
+}
+
+// Restores the search query after returning to the explore screen
+export function restoreExploreSearch(app) {
+  const searchInput = app.querySelector('#movie-search');
+
+  if (searchInput) {
+    searchInput.value = searchQuery;
+  }
 }
 
 // Updates the visible movie list based on the search query
@@ -84,12 +97,13 @@ export function updateExploreResults(app, query) {
   const movieList = app.querySelector('#movie-list');
   const movieCount = app.querySelector('#movie-count');
 
-  // Prevents updates when the explore screen is not displayed
   if (!movieList || !movieCount) {
     return;
   }
 
-  const filteredMovies = searchMoviesByTitle(query);
+  searchQuery = query;
+
+  const filteredMovies = searchMoviesByTitle(searchQuery);
 
   movieList.innerHTML = renderMovieList(filteredMovies);
   movieCount.textContent = formatMovieCount(filteredMovies.length);

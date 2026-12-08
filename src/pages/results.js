@@ -1,4 +1,4 @@
-// Results screen displaying movie recommendations based on the user's quiz answers
+// Results screen displaying movie recommendations and the final movie pick
 
 import './results.css';
 
@@ -8,13 +8,12 @@ import { renderMovieCard } from '../components/movieCard.js';
 import { getRecommendedMovies } from '../utils/movieUtils.js';
 
 export function renderResults() {
-  // Retrieves the answers selected during the quiz
   const {
     mood,
     genre,
     context,
     finalMovieId,
-   } = getQuizState();
+  } = getQuizState();
 
   // Calculates the three best movie recommendations
   const recommendedMovies = getRecommendedMovies(
@@ -23,7 +22,7 @@ export function renderResults() {
     context
   );
 
-   // Finds the final movie within the current recommendations
+  // Finds the final movie within the current recommendations
   const finalMovie = recommendedMovies.find(movie =>
     movie.id === finalMovieId
   );
@@ -66,12 +65,11 @@ function renderRecommendations(movies) {
     >
       ${movies.map(movie =>
         renderMovieCard(movie, {
-          showDetails: false,
+          backPath: '/quiz/results',
         })
       ).join('')}
     </section>
 
-    <!-- Introduction to the final movie selection -->
     <div class="eliminate-container">
 
       <h2 class="eliminate-title">
@@ -118,12 +116,11 @@ function renderFinalPick(movie) {
       </h2>
 
       ${renderMovieCard(movie, {
-        showDetails: false,
+        backPath: '/quiz/results',
       })}
 
     </section>
 
-    <!-- Returns the user to the home screen -->
     <a
       href="#/"
       class="button button-secondary"
