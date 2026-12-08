@@ -1,0 +1,46 @@
+/* Styles for movie explore screen */
+
+/* Container holding the search field and search icon */
+.search-container {
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Search icon displayed inside the input field */
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--spacing-md);
+  width: 20px;
+  height: 20px;
+  color: var(--color-secondary-text);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.search-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Adds space for the search icon inside the input */
+.search-container .search-input {
+  margin-bottom: 0;
+  padding-left: 48px;
+}
+
+/* Displays the number of matching movies */
+.movie-count {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Adjusts the search field on smaller devices */
+@media (max-width: 360px) {
+  .search-icon {
+    left: 12px;
+  }
+
+  .search-container .search-input {
+    padding-left: 40px;
+  }
+}

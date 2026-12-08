@@ -1,7 +1,10 @@
 // Handles navigation between application screens using URL hashes
 
 import { renderHome } from './pages/home.js';
-import { renderExplore } from './pages/explore.js';
+import {
+  renderExplore,
+  updateExploreResults,
+} from './pages/explore.js';
 import { renderProfile } from './pages/profile.js';
 import { renderMood } from './pages/mood.js';
 import { renderGenre } from './pages/genre.js';
@@ -126,7 +129,7 @@ function renderRoute(app) {
     return;
   }
 
-  // Returns the user to the first incomplete quiz step (so user couldn't manualy skip quiz steps)
+  // Returns the user to the first incomplete quiz step
   const redirectPath = getQuizRedirect(currentPath);
 
   if (redirectPath) {
@@ -193,7 +196,7 @@ function handleEliminate(app) {
   }
 }
 
-// Handles quiz actions using a single event listener
+// Handles application actions using a single event listener
 function handleAppClick(event) {
   const actionElement = event.target.closest('[data-action]');
 
@@ -223,6 +226,7 @@ function handleAppClick(event) {
     if (isUpdated) {
       window.location.hash = QUIZ_NEXT_ROUTES[step];
     }
+
     return;
   }
 
@@ -235,14 +239,31 @@ function handleAppClick(event) {
   }
 }
 
+// Handles input changes on dynamically rendered screens
+function handleAppInput(event) {
+  // Updates the movie list when the search query changes
+  if (
+    getCurrentPath() === '/explore' &&
+    event.target.id === 'movie-search'
+  ) {
+    updateExploreResults(
+      event.currentTarget,
+      event.target.value
+    );
+  }
+}
+
 // Initializes navigation and listens for route changes
 export function initRouter(app) {
   window.addEventListener('hashchange', () => {
     renderRoute(app);
   });
 
-  // Handles actions from dynamically rendered  screens
+  // Handles actions from dynamically rendered application screens
   app.addEventListener('click', handleAppClick);
+
+  // Handles input changes from dynamically rendered screens
+  app.addEventListener('input', handleAppInput);
 
   // Displays the initial screen when the application starts
   renderRoute(app);
